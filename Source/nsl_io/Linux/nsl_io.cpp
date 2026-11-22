@@ -35,17 +35,14 @@ namespace nsl {
 	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const nsl::types::u32 &u32){
 	    constexpr nsl::types::u32 buffer_size = 10;
 	    char buffer[buffer_size] = {};
-	    nsl::types::u32 index = buffer_size - 1, number = u32;
+	    nsl::types::u32 index = buffer_size, number = u32;
 
-	    while(number != 0){
-		char curr_digit = '0' + static_cast<char>(number % 10);
-		buffer[index] = curr_digit;
-
+	    do{
+		--index;
+		buffer[index] = static_cast<char>('0' + number % 10);
 		number /= 10;
-		index--;
-	    }
+	    }while (number != 0);
 
-	    index += 1;	// Because the index always ends up one digit before the actual string
 	    switch(console_type){
 		default:
 		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_OUTPUT:
