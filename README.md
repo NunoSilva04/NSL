@@ -6,8 +6,9 @@ NSL is my own standard library project for C++, currently in early development.
 
 ### Requirements
 
+- Git
 - CMake 3.25 or newer
-- Clang / LLVM (`clang++`)
+- Clang / LLVM
 - Ninja
 
 From the repository root, list the available workflows and run the Linux Debug workflow, currently the only one available.
