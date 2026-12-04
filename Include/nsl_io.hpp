@@ -18,6 +18,7 @@ namespace nsl {
 	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const char *string);
 	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const nsl::types::u32 &u32);
 	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const nsl::types::s32 &s32);
+	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const bool value);
 
 	template<typename Last_Argument>
 	void write_all_arguments(const io::NSL_CONSOLE_TYPE console_type, const Last_Argument &last){

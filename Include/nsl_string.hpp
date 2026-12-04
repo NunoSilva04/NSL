@@ -21,6 +21,8 @@ namespace nsl {
 	    void resize(nsl::types::u32 specific_capacity);
 	    char *data(void);
 	    char *data(void) const;
+	    bool compare(nsl::string string);
+	    bool compare(const char *string);
 	    void print_info(void);
 
 	private:

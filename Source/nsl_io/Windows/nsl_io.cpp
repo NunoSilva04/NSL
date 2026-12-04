@@ -97,5 +97,40 @@ namespace nsl {
 	    write_argument(console_type, magnitude);
 	    return;
 	}
-    }
+
+	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const bool value){
+	    HANDLE output;
+	    switch(console_type){
+		default:
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_OUTPUT:
+		    output = GetStdHandle(STD_OUTPUT_HANDLE);
+		    if(value == true)
+			WriteFile(output, "true\n", 5, nullptr, nullptr);
+		    else
+			WriteFile(output, "false\n", 6, nullptr, nullptr);
+
+		    break;
+
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_INPUT:
+		    output = GetStdHandle(STD_INPUT_HANDLE);
+		    if(value == true)
+			WriteFile(output, "true\n", 5, nullptr, nullptr);
+		    else
+			WriteFile(output, "false\n", 6, nullptr, nullptr);
+
+		    break;
+
+
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_ERROR:
+		    output = GetStdHandle(STD_ERROR_HANDLE);
+		    if(value == true)
+			WriteFile(output, "true\n", 5, nullptr, nullptr);
+		    else
+			WriteFile(output, "false\n", 6, nullptr, nullptr);
+
+		    break;
+	    }
+
+	    return;
+	}
 }

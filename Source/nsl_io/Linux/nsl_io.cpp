@@ -21,7 +21,6 @@ namespace nsl {
 		    break;
 	    }
 
-
 	    return;
 	}
 	
@@ -83,6 +82,35 @@ namespace nsl {
 	    }
 
 	    write_argument(console_type, magnitude);
+	    return;
+	}
+	
+	void write_argument(const io::NSL_CONSOLE_TYPE console_type, const bool value){
+	    switch(console_type){
+		default:
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_OUTPUT:
+		    if(value == true)
+			write(STDOUT_FILENO, "true\n", 5);
+		    else
+			write(STDOUT_FILENO, "false\n", 6);
+
+		    break;
+
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_INPUT:
+		    if(value == true)
+			write(STDIN_FILENO, "true\n", 5);
+		    else
+			write(STDIN_FILENO, "false\n", 6);
+		    break;
+
+		case io::NSL_CONSOLE_TYPE::NSL_CONSOLE_TYPE_ERROR:
+		    if(value == true)
+			write(STDERR_FILENO, "true\n", 5);
+		    else
+			write(STDERR_FILENO, "false\n", 6);
+		    break;
+	    }
+
 	    return;
 	}
     }
